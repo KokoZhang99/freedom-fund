@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>♡ 自由存钱罐 · 个人资产成长手账</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="自由存钱罐" />
+  <meta name="theme-color" content="#FFF9F5" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FFD6E7'/%3E%3Cstop offset='50%25' stop-color='%23FFF1B8'/%3E%3Cstop offset='100%25' stop-color='%23DDF5EC'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='42' fill='url(%23g)'/%3E%3Ccircle cx='90' cy='96' r='44' fill='%23FFFDF9' stroke='%23E58FB2' stroke-width='5'/%3E%3Cpath d='M68 62 Q90 42 112 62' fill='none' stroke='%23E58FB2' stroke-width='5' stroke-linecap='round'/%3E%3Ctext x='90' y='110' text-anchor='middle' font-size='40' font-family='sans-serif' fill='%23D96B96'%3E%C2%A5%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #FFFBF7;
+      --card: #FFFFFF;
+      --ink: #4A3E46;
+      --ink-soft: #8B7B85;
+      --pink: #FFD6E7;
+      --pink-deep: #E57BA6;
+      --pink-soft: #FFF0F6;
+      --mint: #DDF5EC;
+      --mint-deep: #4BAE8A;
+      --mint-soft: #F1FBF7;
+      --lavender: #E8DDF8;
+      --lavender-deep: #8A6BC1;
+      --lavender-soft: #F7F2FF;
+      --butter: #FFF1B8;
+      --butter-deep: #D49B2A;
+      --butter-soft: #FFFBEF;
+      --sky: #D9EEFF;
+      --sky-deep: #4A90C8;
+      --sky-soft: #F1F8FF;
+      --peach: #FFE1CC;
+      --peach-deep: #E08252;
+      --border: #F2E6EC;
+      --shadow: 0 10px 28px rgba(176, 128, 152, 0.10);
+      --radius-xl: 26px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 4%, rgba(255, 214, 231, 0.55) 0%, transparent 32%),
+        radial-gradient(circle at 92% 10%, rgba(221, 245, 236, 0.65) 0%, transparent 34%),
+        radial-gradient(circle at 82% 72%, rgba(232, 221, 248, 0.45) 0%, transparent 36%),
+        radial-gradient(circle at 12% 85%, rgba(255, 241, 184, 0.5) 0%, transparent 32%),
+        var(--bg);
+      min-height: 100vh;
+      padding: env(safe-area-inset-top, 12px) 16px calc(92px + env(safe-area-inset-bottom, 12px));
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* 顶部手账头 */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 4px 18px;
+      flex-wrap: wrap;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink);
+    }
+    .brand p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      border: 1.5px solid var(--border);
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      backdrop-filter: blur(8px);
+    }
+    .pill-btn:active { transform: scale(0.96); }
+    .pill-btn.primary {
+      background: linear-gradient(135deg, #FF9EC5 0%, #FFB7A5 100%);
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: 0 6px 18px rgba(242, 134, 178, 0.35);
+    }
+    .pill-btn.primary:hover { filter: brightness(1.03); }
+
+    /* 主卡 Hero */
+    .hero-card {
+      background: linear-gradient(135deg, #FFF7FB 0%, #FFFFFF 52%, #F3FCF8 100%);
+      border: 1.5px solid rgba(255, 214, 231, 0.85);
+      border-radius: var(--radius-xl);
+      padding: 24px 22px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .hero-deco {
+      position: absolute;
+      right: -24px;
+      top: -24px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 241, 184, 0.65), transparent 70%);
+      pointer-events: none;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .hero-label {
+      font-size: 13px;
+      color: var(--ink-soft);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .date-tag {
+      background: var(--lavender-soft);
+      color: var(--lavender-deep);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .hero-amount {
+      font-size: clamp(32px, 6vw, 46px);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin: 6px 0 10px;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .badge {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .badge.mint { background: var(--mint); color: #2D7A5E; }
+    .badge.pink { background: var(--pink); color: #A63C6B; }
+    .badge.sky { background: var(--sky); color: #2D6798; }
+    .badge.butter { background: var(--butter); color: #8C6314; }
+
+    /* 100万自由进度条 */
+    .goal-box {
+      margin-top: 20px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px dashed #EACDE0;
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+    }
+    .goal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .goal-title {
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .goal-sub {
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+    .progress-track {
+      height: 18px;
+      background: #F6EDF2;
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+      padding: 3px;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #FFB5D3 0%, #FFD6A5 48%, #9CE3C7 100%);
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      min-width: 12px;
+    }
+    .goal-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+    .goal-foot strong { color: var(--ink); }
+
+    /* 卡片网格 */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 760px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .stat-card {
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      border: 1.5px solid rgba(255,255,255,0.85);
+      box-shadow: 0 6px 18px rgba(176, 128, 152, 0.07);
+    }
+    .stat-card.mint { background: var(--mint-soft); border-color: #D0EFE2; }
+    .stat-card.peach { background: #FFF5EE; border-color: #FBD9C2; }
+    .stat-card.sky { background: var(--sky-soft); border-color: #CEE6FA; }
+    .stat-card.lavender { background: var(--lavender-soft); border-color: #E2D5F7; }
+    .stat-label {
+      font-size: 12px;
+      color: var(--ink-soft);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .stat-val {
+      font-size: 20px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+    .stat-note {
+      font-size: 11px;
+      color: var(--ink-soft);
+      margin-top: 4px;
+    }
+
+    /* 通用模块卡 */
+    .section-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .seg-tabs {
+      display: inline-flex;
+      background: #F6EEF2;
+      padding: 3px;
+      border-radius: 999px;
+      gap: 2px;
+    }
+    .seg-tab {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .seg-tab.active {
+      background: #FFFFFF;
+      color: var(--ink);
+      box-shadow: 0 2px 6px rgba(130, 95, 115, 0.12);
+    }
+
+    /* 图表区域 */
+    .chart-wrap {
+      width: 100%;
+      overflow-x: auto;
+      position: relative;
+    }
+    .chart-tooltip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--butter-soft);
+      border: 1px solid #F6E3A4;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* 里程碑 & 躺平计算器 */
+    .milestone-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 640px) {
+      .milestone-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .ms-item {
+      border-radius: var(--radius-md);
+      padding: 12px;
+      background: #FAF6F8;
+      border: 1.5px solid var(--border);
+      text-align: center;
+    }
+    .ms-item.done {
+      background: linear-gradient(145deg, #FFF0F6, #FFF9E6);
+      border-color: #F7BED5;
+    }
+    .ms-target { font-size: 15px; font-weight: 800; }
+    .ms-pct { font-size: 12px; color: var(--ink-soft); margin: 4px 0; font-variant-numeric: tabular-nums; }
+    .ms-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #EFE7EC;
+      color: var(--ink-soft);
+    }
+    .ms-item.done .ms-tag {
+      background: #FFD6E7;
+      color: #B44272;
+    }
+
+    .lieflat-box {
+      background: linear-gradient(135deg, #FFFBEF 0%, #F2FBF7 100%);
+      border: 1.5px solid #EBE3C5;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 10px 0 14px;
+    }
+    input[type="range"] {
+      flex: 1;
+      accent-color: #E57BA6;
+      height: 6px;
+      cursor: pointer;
+    }
+    .lieflat-results {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .lf-card {
+      background: rgba(255,255,255,0.9);
+      border-radius: 14px;
+      padding: 10px 12px;
+      border: 1px solid #EFE7D5;
+    }
+    .lf-num { font-size: 22px; font-weight: 800; color: #3D8B6F; }
+
+    /* 钱都住在哪里 */
+    .account-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .acc-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .acc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+    .acc-name {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+    .acc-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .acc-bar-bg {
+      height: 10px;
+      background: #F5EFF2;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .acc-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    /* 历史记录表 */
+    .history-table-wrap {
+      overflow-x: auto;
+      max-height: 360px;
+      overflow-y: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+    th {
+      position: sticky;
+      top: 0;
+      background: #FAF2F6;
+      color: var(--ink);
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 12px;
+      white-space: nowrap;
+      z-index: 2;
+    }
+    td {
+      padding: 9px 12px;
+      border-top: 1px solid #F6EEF2;
+      white-space: nowrap;
+    }
+    tr:hover td { background: #FFF8FB; }
+    .pos { color: #2D8A68; font-weight: 700; }
+    .neg { color: #D45B7A; font-weight: 700; }
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: #FFF;
+      color: var(--ink-soft);
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .mini-btn:hover { background: var(--pink-soft); color: var(--pink-deep); }
+
+    /* 底部悬浮快捷栏（手机友好） */
+    .fab-bar {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid #F2D8E4;
+      box-shadow: 0 12px 30px rgba(176, 118, 146, 0.22);
+      border-radius: 999px;
+      padding: 6px 8px;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      backdrop-filter: blur(12px);
+      z-index: 40;
+    }
+
+    /* 弹窗录入 */
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(74, 62, 70, 0.36);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+      padding: 12px;
+    }
+    .modal-mask.open { display: flex; }
+    @media (min-width: 640px) {
+      .modal-mask { align-items: center; }
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #FFFDFB;
+      border-radius: 26px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(74, 62, 70, 0.22);
+      border: 1.5px solid #F5DCE7;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+    @media (max-width: 480px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+    .field input {
+      border: 1.5px solid #EEDEE6;
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 15px;
+      color: var(--ink);
+      background: #FFFFFF;
+      outline: none;
+      font-variant-numeric: tabular-nums;
+    }
+    .field input:focus {
+      border-color: #E57BA6;
+      background: #FFF9FC;
+    }
+    .preview-strip {
+      background: linear-gradient(135deg, var(--pink-soft), var(--butter-soft));
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+    .modal-foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .footer-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 10px;
+      padding-bottom: 12px;
+    }
+    .toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: #4A3E46;
+      color: #FFF;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* 云同步状态点与引导横幅 */
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      background: #C8BCC3;
+      flex-shrink: 0;
+    }
+    .sync-dot.ok { background: #4BAE8A; box-shadow: 0 0 0 3px rgba(75, 174, 138, 0.18); }
+    .sync-dot.loading { background: #E5A93B; animation: pulseDot 1s infinite; }
+    .sync-dot.err { background: #E25E7E; box-shadow: 0 0 0 3px rgba(226, 94, 126, 0.18); }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+    .sync-banner {
+      background: linear-gradient(135deg, #FFF3F8 0%, #F4F9FF 55%, #F2FCF8 100%);
+      border: 1.5px dashed #E9C6D8;
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .sync-banner.hidden { display: none; }
+    .sync-hint {
+      background: var(--lavender-soft);
+      border: 1px solid #E5D9F8;
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--ink-soft);
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    .token-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .token-row input { flex: 1; min-width: 0; }
+    .sync-status-line {
+      font-size: 12px;
+      color: var(--ink-soft);
+      margin-top: 8px;
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="top-bar">
+      <div class="brand">
+        <h1>♡ 自由存钱罐 <span style="font-size:13px;font-weight:600;color:var(--pink-deep);background:var(--pink-soft);padding:2px 10px;border-radius:999px;">个人资产成长手账</span></h1>
+        <p>余额在长大，生活在变自由 ✦ 每月10号抄一次余额就够了</p>
+      </div>
+      <div class="top-actions">
+        <button class="pill-btn" id="btn-sync" type="button"><span class="sync-dot" id="sync-dot-top"></span> <span id="sync-label-top">云同步</span></button>
+        <button class="pill-btn" id="btn-privacy" type="button">👁 隐藏金额</button>
+        <button class="pill-btn primary" id="btn-open-add" type="button">＋ 记一笔余额</button>
+      </div>
+    </header>
+
+    <!-- 首次未连接云端引导条 -->
+    <div class="sync-banner hidden" id="sync-banner">
+      <div>
+        <strong>☁️ 还没有连接你的 GitHub 私有云账本</strong>
+        <div style="font-size:12px;color:var(--ink-soft);margin-top:2px;">填一次你的私有仓库名和专属令牌，手机和电脑就能自动同步全部记录（本网页本身不含任何个人数据）</div>
+      </div>
+      <button class="pill-btn primary" id="btn-banner-sync" type="button">去配置云同步</button>
+    </div>
+
+    <!-- 主总资产 + 100万目标 -->
+    <section class="hero-card">
+      <div class="hero-deco"></div>
+      <div class="hero-top">
+        <div>
+          <div class="hero-label">
+            <span>当前总资产</span>
+            <span class="date-tag" id="latest-date-tag">--</span>
+          </div>
+          <div class="hero-amount" id="hero-total">¥0.00</div>
+          <div class="hero-badges">
+            <span class="badge mint" id="badge-month-diff">较上期 --</span>
+            <span class="badge pink" id="badge-since-start">2024/8以来 --</span>
+            <span class="badge sky" id="badge-avg-12">近12月月均 --</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="goal-box">
+        <div class="goal-head">
+          <div class="goal-title">✿ 100万自由基座进度</div>
+          <div class="goal-sub" id="goal-eta">预计达成：--</div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="goal-fill" style="width: 0%"></div>
+        </div>
+        <div class="goal-foot">
+          <span>已完成 <strong id="goal-pct">0%</strong></span>
+          <span>距离 100 万还差 <strong id="goal-left">--</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 四维资产切片 -->
+    <section class="grid-4">
+      <div class="stat-card mint">
+        <div class="stat-label"><span>可支配金融资产</span><span>💧</span></div>
+        <div class="stat-val" id="stat-liquid">--</div>
+        <div class="stat-note" id="stat-liquid-pct">占总资产 --</div>
+      </div>
+      <div class="stat-card peach">
+        <div class="stat-label"><span>受限 / 应收资产</span><span>📦</span></div>
+        <div class="stat-val" id="stat-locked">--</div>
+        <div class="stat-note">公积金 + 押金 + 借出款</div>
+      </div>
+      <div class="stat-card sky">
+        <div class="stat-label"><span>境内资产</span><span>🏠</span></div>
+        <div class="stat-val" id="stat-domestic">--</div>
+        <div class="stat-note" id="stat-domestic-pct">占总资产 --</div>
+      </div>
+      <div class="stat-card lavender">
+        <div class="stat-label"><span>境外资产（英镑+汇丰）</span><span>✈️</span></div>
+        <div class="stat-val" id="stat-overseas">--</div>
+        <div class="stat-note" id="stat-gbp-note">含英镑折算与汇丰</div>
+      </div>
+    </section>
+
+    <!-- 总资产成长曲线 -->
+    <section class="section-card">
+      <div class="section-head">
+        <h2 class="section-title">📈 总资产成长曲线 ♡</h2>
+        <div class="seg-tabs" id="range-tabs">
+          <button class="seg-tab active" data-range="all" type="button">全部记录</button>
+          <button class="seg-tab" data-range="12" type="button">近 12 期</button>
+        </div>
+      </div>
+      <div class="chart-tooltip" id="line-tooltip">
+        <span>点击或轻触曲线上的圆点，可以查看那一天的存款快照 ✦</span>
+      </div>
+      <div class="chart-wrap">
+        <svg id="line-chart" viewBox="0 0 820 260" style="width:100%;min-width:520px;height:auto;display:block;"></svg>
+      </div>
+    </section>
+
+    <!-- 中间两栏：钱住在哪里 + 每期增减 -->
+    <section class="grid-2">
+      <div class="section-card" style="margin-bottom:0;">
+        <div class="section-head">
+          <h2 class="section-title">🏡 现在的钱都住在哪里 ✦</h2>
+          <span style="font-size:12px;color:var(--ink-soft);" id="alloc-date">--</span>
+        </div>
+        <div class="account-list" id="account-list"></div>
+      </div>
+
+      <div class="section-card" style="margin-bottom:0;">
+        <div class="section-head">
+          <h2 class="section-title">🌱 每期资产增减小记录</h2>
+          <span style="font-size:12px;color:var(--ink-soft);">近 14 期（暖黄=爆发月）</span>
+        </div>
+        <div class="chart-tooltip" id="bar-tooltip" style="background:var(--mint-soft);border-color:#CBECE0;">
+          <span>轻触柱子查看当期涨了多少 ✦</span>
+        </div>
+        <div class="chart-wrap">
+          <svg id="bar-chart" viewBox="0 0 440 240" style="width:100%;min-width:300px;height:auto;display:block;"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 里程碑 + 躺平计算器 -->
+    <section class="grid-2">
+      <div class="section-card" style="margin-bottom:0;">
+        <div class="section-head">
+          <h2 class="section-title">🎀 财富里程碑贴纸墙</h2>
+          <span style="font-size:12px;color:var(--ink-soft);">每达成一格就更自由一点</span>
+        </div>
+        <div class="milestone-grid" id="milestone-grid"></div>
+      </div>
+
+      <div class="section-card" style="margin-bottom:0;">
+        <div class="section-head">
+          <h2 class="section-title">🛋️ 可以安心躺平多少年</h2>
+          <span style="font-size:12px;color:var(--ink-soft);">拖动调月花销</span>
+        </div>
+        <div class="lieflat-box">
+          <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
+            <span>假设每月花销</span>
+            <span id="lf-spend-label" style="color:var(--pink-deep);">¥3,000 / 月</span>
+          </div>
+          <div class="slider-row">
+            <span style="font-size:11px;color:var(--ink-soft);">¥1.5k</span>
+            <input id="lf-slider" type="range" min="1500" max="8000" step="100" value="3000" />
+            <span style="font-size:11px;color:var(--ink-soft);">¥8k</span>
+          </div>
+          <div class="lieflat-results">
+            <div class="lf-card">
+              <div style="font-size:11px;color:var(--ink-soft);">按当前总资产</div>
+              <div class="lf-num" id="lf-total-years">-- 年</div>
+            </div>
+            <div class="lf-card">
+              <div style="font-size:11px;color:var(--ink-soft);">仅按可支配流动资产</div>
+              <div class="lf-num" id="lf-liquid-years" style="color:var(--sky-deep);">-- 年</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 历史记录表 -->
+    <section class="section-card">
+      <div class="section-head">
+        <h2 class="section-title">📒 历史余额小账本</h2>
+        <span style="font-size:12px;color:var(--ink-soft);" id="history-count">共 0 期</span>
+      </div>
+      <div class="history-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>日期</th>
+              <th>总资产</th>
+              <th>较上期</th>
+              <th>招行</th>
+              <th>英镑(折RMB)</th>
+              <th>公积金</th>
+              <th>应收/借出</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="history-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 数据备份与管理 -->
+    <footer class="footer-tools">
+      <button class="pill-btn" id="btn-pull-now" type="button">☁️ 立即从云端刷新</button>
+      <button class="pill-btn" id="btn-export" type="button">⬇ 导出备份 JSON</button>
+      <button class="pill-btn" id="btn-import" type="button">⬆ 导入恢复</button>
+      <input type="file" id="import-file" accept=".json" style="display:none;" />
+    </footer>
+  </div>
+
+  <!-- 手机底部悬浮快捷条 -->
+  <div class="fab-bar">
+    <button class="pill-btn primary" id="fab-add" type="button">＋ 记本月余额</button>
+    <button class="pill-btn" id="fab-sync" type="button"><span class="sync-dot" id="sync-dot-fab"></span> 同步</button>
+    <button class="pill-btn" id="fab-privacy" type="button">👁 隐私</button>
+  </div>
+
+  <!-- 录入 / 编辑弹窗 -->
+  <div class="modal-mask" id="entry-modal">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 style="margin:0;font-size:17px;" id="modal-title">✦ 记一笔本月余额</h3>
+        <button class="mini-btn" id="btn-close-modal" type="button">关闭</button>
+      </div>
+      <p style="margin:6px 0 12px;font-size:12px;color:var(--ink-soft);">
+        已自动带出上期数字，没变动的平台不用改，直接改有变动的就行 ♡
+      </p>
+
+      <div class="preview-strip">
+        <div>预计总资产：<strong id="preview-total" style="font-size:16px;">¥0.00</strong></div>
+        <div id="preview-diff" style="font-weight:700;">较上期 --</div>
+      </div>
+
+      <form id="entry-form">
+        <input type="hidden" id="edit-index" value="-1" />
+        <div class="field" style="margin-bottom:10px;">
+          <label for="f-date">记录日期</label>
+          <input id="f-date" type="date" required />
+        </div>
+        <div class="form-grid">
+          <div class="field"><label for="f-cmb">招行（元）</label><input id="f-cmb" type="number" step="0.01" inputmode="decimal" /></div>
+          <div class="field"><label for="f-gbpCny">英镑折人民币（元）</label><input id="f-gbpCny" type="number" step="0.01" inputmode="decimal" /></div>
+          <div class="field"><label for="f-gbpRaw">英镑原币备注（GBP，不重复计入总和）</label><input id="f-gbpRaw" type="number" step="0.01" inputmode="decimal" /></div>
+          <div class="field"><label for="f-ccb">建行（元）</label><input id="f-ccb" type="number" step="0.01" inputmode="decimal" /></div>
+          <div class="field"><label for="f-hsbc">汇丰折人民币（元）</label><input id="f-hsbc" type="number" step="0.01" inputmode="decimal" /></div>
+          <div class="field"><label for="f-wechat">微信（元）</label><input id="f-wechat" type="number" step="0.01" inputmode="decimal" /></div>
+          <div class="field"><label for="f-alipay">支付宝（元）</label><input id="f-alipay" type="number" step="0.01" inputmode="decimal" /></div>
+          <div class="field"><label for="f-boc">中行（元）</label><input id="f-boc" type="number" step="0.01" inputmode="decimal" /></div>
+          <div class="field"><label for="f-cash">现金（元）</label><input id="f-cash" type="number" step="0.01" inputmode="decimal" /></div>
+          <div class="field"><label for="f-provident">公积金（元）</label><input id="f-provident" type="number" step="0.01" inputmode="decimal" /></div>
+          <div class="field"><label for="f-deposit">租房押金（元）</label><input id="f-deposit" type="number" step="0.01" inputmode="decimal" /></div>
+          <div class="field"><label for="f-receivable">应收 / 借出款（元）</label><input id="f-receivable" type="number" step="0.01" inputmode="decimal" /></div>
+        </div>
+        <div class="modal-foot">
+          <button class="pill-btn" id="btn-cancel-modal" type="button">取消</button>
+          <button class="pill-btn primary" type="submit">保存并实时更新 ✦</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- GitHub 私有仓库云同步设置弹窗 -->
+  <div class="modal-mask" id="sync-modal">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 style="margin:0;font-size:17px;">☁️ GitHub 私有云同步设置</h3>
+        <button class="mini-btn" id="btn-close-sync" type="button">关闭</button>
+      </div>
+      <div class="sync-hint" style="margin-top:10px;">
+        🔒 你的令牌只保存在当前设备的浏览器本地，不会发给任何第三方。配置好以后，手机和电脑每次打开会自动拉取最新数据，记账后自动推送到你的私有仓库。
+      </div>
+      <form id="sync-form">
+        <div class="form-grid">
+          <div class="field">
+            <label for="s-owner">GitHub 用户名</label>
+            <input id="s-owner" type="text" placeholder="KokoZhang99" required />
+          </div>
+          <div class="field">
+            <label for="s-repo">私有数据仓库名</label>
+            <input id="s-repo" type="text" placeholder="freedom-fund-data" required />
+          </div>
+          <div class="field">
+            <label for="s-branch">分支名</label>
+            <input id="s-branch" type="text" placeholder="main" required />
+          </div>
+          <div class="field">
+            <label for="s-path">数据文件路径</label>
+            <input id="s-path" type="text" placeholder="records.json" required />
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:10px;">
+          <label for="s-token">专属令牌（Fine-grained Personal Access Token）</label>
+          <div class="token-row">
+            <input id="s-token" type="password" placeholder="github_pat_..." autocomplete="off" required />
+            <button class="mini-btn" id="btn-toggle-token" type="button">显示</button>
+          </div>
+        </div>
+        <div class="sync-status-line" id="sync-modal-status">尚未连接云端</div>
+        <div class="modal-foot" style="margin-top:14px;flex-wrap:wrap;justify-content:space-between;">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="pill-btn" id="btn-force-push" type="button" style="font-size:12px;">⬆ 强制推送本机</button>
+            <button class="pill-btn" id="btn-clear-sync" type="button" style="font-size:12px;color:#D45B7A;">清除本机配置</button>
+          </div>
+          <button class="pill-btn primary" type="submit">保存并拉取云端 ✦</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">已保存</div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'koko_freedom_fund_v1';
+      const SYNC_CONFIG_KEY = 'koko_freedom_fund_sync_v1';
+      const GOAL_AMOUNT = 1000000;
+
+      // 公开部署版不内嵌任何个人资产数据，数据由你本人的 GitHub 私有仓库同步加载
+      const INITIAL_RECORDS = [];
+
+      const ACCOUNTS = [
+        { key: 'cmb', label: '招行', color: '#FF9EC5', group: 'liquid' },
+        { key: 'gbpCny', label: '英镑（折RMB）', color: '#B49AF2', group: 'liquid' },
+        { key: 'receivable', label: '应收 / 借出款', color: '#FFBE94', group: 'locked' },
+        { key: 'provident', label: '公积金', color: '#8FDCC0', group: 'locked' },
+        { key: 'hsbc', label: '汇丰（折RMB）', color: '#8CC8F5', group: 'liquid' },
+        { key: 'wechat', label: '微信', color: '#A5E3AE', group: 'liquid' },
+        { key: 'ccb', label: '建行', color: '#9FD3FA', group: 'liquid' },
+        { key: 'deposit', label: '租房押金', color: '#F7D788', group: 'locked' },
+        { key: 'alipay', label: '支付宝', color: '#C5B8F8', group: 'liquid' },
+        { key: 'boc', label: '中行', color: '#F5B8C8', group: 'liquid' },
+        { key: 'cash', label: '现金', color: '#D7E5A8', group: 'liquid' }
+      ];
+
+      const MILESTONES = [
+        { label: '70万', amount: 700000 },
+        { label: '80万', amount: 800000 },
+        { label: '100万', amount: 1000000 },
+        { label: '150万', amount: 1500000 }
+      ];
+
+      let records = loadRecords();
+      let privacyMode = false;
+      let chartRange = 'all';
+      let syncConfig = loadSyncConfig();
+      let remoteSha = null;
+      let lastSyncTime = 0;
+      let syncBusy = false;
+
+      function loadSyncConfig() {
+        try {
+          const raw = localStorage.getItem(SYNC_CONFIG_KEY);
+          if (raw) {
+            const c = JSON.parse(raw);
+            if (c && c.owner && c.repo && c.token) {
+              return {
+                owner: String(c.owner).trim(),
+                repo: String(c.repo).trim(),
+                branch: String(c.branch || 'main').trim(),
+                path: String(c.path || 'records.json').trim(),
+                token: String(c.token).trim()
+              };
+            }
+          }
+        } catch (e) {}
+        return null;
+      }
+
+      function saveSyncConfig(cfg) {
+        syncConfig = cfg;
+        if (cfg) localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(cfg));
+        else localStorage.removeItem(SYNC_CONFIG_KEY);
+      }
+
+      function setSyncStatus(state, label, detail) {
+        ['sync-dot-top', 'sync-dot-fab'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.className = 'sync-dot' + (state ? ' ' + state : '');
+        });
+        const topLabel = document.getElementById('sync-label-top');
+        if (topLabel && label) topLabel.textContent = label;
+        const modalStatus = document.getElementById('sync-modal-status');
+        if (modalStatus && detail) modalStatus.textContent = detail;
+        const banner = document.getElementById('sync-banner');
+        if (banner) {
+          if (syncConfig) banner.classList.add('hidden');
+          else banner.classList.remove('hidden');
+        }
+      }
+
+      function encodeBase64Utf8(str) {
+        const bytes = new TextEncoder().encode(str);
+        let binary = '';
+        for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+        return btoa(binary);
+      }
+
+      function decodeBase64Utf8(b64) {
+        const clean = b64.replace(/\s+/g, '');
+        const binary = atob(clean);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        return new TextDecoder('utf-8').decode(bytes);
+      }
+
+      function ghApiUrl(cfg, withCacheBust) {
+        const encPath = cfg.path.split('/').map(encodeURIComponent).join('/');
+        const base = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${encPath}`;
+        if (!withCacheBust) return base;
+        return `${base}?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`;
+      }
+
+      function ghHeaders(cfg) {
+        return {
+          'Authorization': `Bearer ${cfg.token}`,
+          'Accept': 'application/vnd.github+json',
+          'X-GitHub-Api-Version': '2022-11-28'
+        };
+      }
+
+      async function pullFromGitHub(silent) {
+        if (!syncConfig) {
+          setSyncStatus('', '云同步', '尚未连接云端');
+          return false;
+        }
+        if (syncBusy) return false;
+        syncBusy = true;
+        setSyncStatus('loading', '同步中…', '正在从 GitHub 私有仓库拉取数据…');
+        try {
+          const res = await fetch(ghApiUrl(syncConfig, true), {
+            method: 'GET',
+            headers: ghHeaders(syncConfig),
+            cache: 'no-store'
+          });
+          if (res.status === 404) {
+            remoteSha = null;
+            setSyncStatus('ok', '云端已连', '仓库已连通，但尚未创建 records.json（记一笔保存后会自动创建）');
+            if (!silent) showToast('仓库已连通，保存新记录后将自动创建云端文件');
+            return true;
+          }
+          if (res.status === 401 || res.status === 403) {
+            throw new Error('令牌无效或缺少该仓库 Contents 读写权限');
+          }
+          if (!res.ok) {
+            throw new Error(`GitHub 返回状态 ${res.status}`);
+          }
+          const json = await res.json();
+          remoteSha = json.sha || null;
+          const decoded = decodeBase64Utf8(json.content || '');
+          const parsed = JSON.parse(decoded);
+          if (!Array.isArray(parsed)) throw new Error('云端 records.json 格式不是数组');
+          records = sortByDate(parsed);
+          saveRecords();
+          renderAll();
+          lastSyncTime = Date.now();
+          const timeStr = new Date().toLocaleTimeString('zh-CN', { hour12: false });
+          setSyncStatus('ok', '已云同步', `最近拉取成功：${timeStr}（共 ${records.length} 期）`);
+          if (!silent) showToast(`已同步云端最新 ${records.length} 期记录 ☁️♡`);
+          return true;
+        } catch (err) {
+          const msg = err && err.message ? err.message : '网络异常，请检查梯子或令牌';
+          setSyncStatus('err', '同步失败', `拉取失败：${msg}`);
+          if (!silent) showToast(`云同步失败：${msg}`);
+          return false;
+        } finally {
+          syncBusy = false;
+        }
+      }
+
+      async function pushToGitHub(reason) {
+        if (!syncConfig) return false;
+        if (syncBusy) return false;
+        syncBusy = true;
+        setSyncStatus('loading', '上传中…', '正在将最新记录推送到 GitHub 私有仓库…');
+        try {
+          // 推送前先轻查一次远端最新 sha，避免手机/电脑交替编辑产生 409 冲突
+          let latestSha = remoteSha;
+          const headRes = await fetch(ghApiUrl(syncConfig, true), {
+            method: 'GET',
+            headers: ghHeaders(syncConfig),
+            cache: 'no-store'
+          });
+          if (headRes.ok) {
+            const headJson = await headRes.json();
+            latestSha = headJson.sha || latestSha;
+          } else if (headRes.status === 404) {
+            latestSha = null;
+          } else if (headRes.status === 401 || headRes.status === 403) {
+            throw new Error('令牌无效或缺少 Contents 写入权限');
+          }
+
+          const payload = {
+            message: `chore: ${reason || 'update records'} (${new Date().toISOString().slice(0, 10)})`,
+            content: encodeBase64Utf8(JSON.stringify(records, null, 2) + '\n'),
+            branch: syncConfig.branch
+          };
+          if (latestSha) payload.sha = latestSha;
+
+          const putRes = await fetch(ghApiUrl(syncConfig, false), {
+            method: 'PUT',
+            headers: { ...ghHeaders(syncConfig), 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!putRes.ok) {
+            const errBody = await putRes.text().catch(() => '');
+            throw new Error(`推送失败 (${putRes.status}) ${errBody.slice(0, 60)}`);
+          }
+          const putJson = await putRes.json();
+          remoteSha = putJson.content && putJson.content.sha ? putJson.content.sha : latestSha;
+          lastSyncTime = Date.now();
+          const timeStr = new Date().toLocaleTimeString('zh-CN', { hour12: false });
+          setSyncStatus('ok', '已云同步', `最近推送成功：${timeStr}（共 ${records.length} 期）`);
+          showToast('已自动同步到 GitHub 私有云 ☁️✓');
+          return true;
+        } catch (err) {
+          const msg = err && err.message ? err.message : '网络异常，本机已安全保存';
+          setSyncStatus('err', '待重试', `推送失败（本机已保存）：${msg}`);
+          showToast(`本机已保存，但云同步失败：${msg}`);
+          return false;
+        } finally {
+          syncBusy = false;
+        }
+      }
+
+      function loadRecords() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) return sortByDate(parsed);
+          }
+        } catch (e) {}
+        return sortByDate(INITIAL_RECORDS.map((r) => ({ ...r })));
+      }
+
+      function saveRecords() {
+        records = sortByDate(records);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      }
+
+      function sortByDate(list) {
+        return list.slice().sort((a, b) => a.date.localeCompare(b.date));
+      }
+
+      function num(v) {
+        const n = parseFloat(v);
+        return Number.isFinite(n) ? n : 0;
+      }
+
+      function calcTotal(r) {
+        if (r.manualTotal != null && r.manualTotal > 0) return r.manualTotal;
+        return +(
+          num(r.ccb) + num(r.gbpCny) + num(r.cmb) + num(r.boc) +
+          num(r.hsbc) + num(r.wechat) + num(r.alipay) + num(r.cash) +
+          num(r.provident) + num(r.deposit) + num(r.receivable)
+        ).toFixed(2);
+      }
+
+      function calcLiquid(r) {
+        return +(
+          num(r.ccb) + num(r.gbpCny) + num(r.cmb) + num(r.boc) +
+          num(r.hsbc) + num(r.wechat) + num(r.alipay) + num(r.cash)
+        ).toFixed(2);
+      }
+
+      function calcLocked(r) {
+        return +(num(r.provident) + num(r.deposit) + num(r.receivable)).toFixed(2);
+      }
+
+      function calcOverseas(r) {
+        return +(num(r.gbpCny) + num(r.hsbc)).toFixed(2);
+      }
+
+      function fmtMoney(v, withSign) {
+        if (privacyMode) return withSign ? '±¥ ••••' : '¥ ••••••';
+        const sign = withSign ? (v > 0 ? '+' : v < 0 ? '-' : '') : (v < 0 ? '-' : '');
+        const abs = Math.abs(v);
+        return sign + '¥' + abs.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function fmtWan(v) {
+        if (privacyMode) return '••万';
+        return (v / 10000).toFixed(1) + '万';
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      function renderAll() {
+        if (!records.length) {
+          document.getElementById('latest-date-tag').textContent = '等待同步或记账';
+          document.getElementById('hero-total').textContent = fmtMoney(0, false);
+          document.getElementById('badge-month-diff').textContent = '较上期 --';
+          document.getElementById('badge-since-start').textContent = '累计增长 --';
+          document.getElementById('badge-avg-12').textContent = '近12期月均 --';
+          document.getElementById('goal-fill').style.width = '0%';
+          document.getElementById('goal-pct').textContent = '0.0%';
+          document.getElementById('goal-left').textContent = fmtMoney(GOAL_AMOUNT, false);
+          document.getElementById('goal-eta').textContent = '连接云端后立即呈现进度 ♡';
+          document.getElementById('stat-liquid').textContent = '--';
+          document.getElementById('stat-liquid-pct').textContent = '占总资产 --';
+          document.getElementById('stat-locked').textContent = '--';
+          document.getElementById('stat-domestic').textContent = '--';
+          document.getElementById('stat-domestic-pct').textContent = '占总资产 --';
+          document.getElementById('stat-overseas').textContent = '--';
+          document.getElementById('stat-gbp-note').textContent = '含英镑折算与汇丰';
+          document.getElementById('alloc-date').textContent = '--';
+          document.getElementById('account-list').innerHTML = '<div style="font-size:13px;color:var(--ink-soft);padding:16px 0;text-align:center;">配置云同步或记一笔余额后，这里会展示资产分布 ✦</div>';
+          renderMilestones(0);
+          renderLieFlat(0, 0);
+          document.getElementById('line-chart').innerHTML = '<text x="410" y="130" text-anchor="middle" font-size="14" fill="#9A8993">连接 GitHub 私有云后，成长曲线会自动画出来 ♡</text>';
+          document.getElementById('bar-chart').innerHTML = '<text x="220" y="120" text-anchor="middle" font-size="13" fill="#9A8993">暂无增减记录</text>';
+          document.getElementById('history-count').textContent = '共 0 期';
+          document.getElementById('history-tbody').innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--ink-soft);padding:18px;">暂无记录 · 点击右上角「云同步」拉取历史数据</td></tr>';
+          return;
+        }
+        const latest = records[records.length - 1];
+        const prev = records.length > 1 ? records[records.length - 2] : latest;
+        const first = records[0];
+
+        const total = calcTotal(latest);
+        const prevTotal = calcTotal(prev);
+        const firstTotal = calcTotal(first);
+        const monthDiff = +(total - prevTotal).toFixed(2);
+        const sinceStart = +(total - firstTotal).toFixed(2);
+        const sincePct = firstTotal > 0 ? (sinceStart / firstTotal) * 100 : 0;
+
+        // 近 12 期平均增长
+        const slice12 = records.slice(-13);
+        let avg12 = 0;
+        if (slice12.length >= 2) {
+          avg12 = (calcTotal(slice12[slice12.length - 1]) - calcTotal(slice12[0])) / (slice12.length - 1);
+        }
+
+        document.getElementById('latest-date-tag').textContent = '更新于 ' + latest.date;
+        document.getElementById('hero-total').textContent = fmtMoney(total, false);
+        document.getElementById('badge-month-diff').textContent = '较上期 ' + fmtMoney(monthDiff, true);
+        document.getElementById('badge-since-start').textContent =
+          '2024/8以来 ' + fmtMoney(sinceStart, true) + (privacyMode ? '' : ' (' + sincePct.toFixed(1) + '%)');
+        document.getElementById('badge-avg-12').textContent = '近12期月均 ' + fmtMoney(avg12, true);
+
+        // 100万目标
+        const pct = Math.min(100, (total / GOAL_AMOUNT) * 100);
+        const left = Math.max(0, GOAL_AMOUNT - total);
+        document.getElementById('goal-fill').style.width = pct.toFixed(1) + '%';
+        document.getElementById('goal-pct').textContent = pct.toFixed(1) + '%';
+        document.getElementById('goal-left').textContent = fmtMoney(left, false);
+
+        let etaText = '已达成 100 万目标 🎉';
+        if (left > 0 && avg12 > 0) {
+          const monthsNeeded = Math.ceil(left / avg12);
+          const d = new Date(latest.date.replace(/-/g, '/'));
+          d.setMonth(d.getMonth() + monthsNeeded);
+          etaText = `按近12期均速预计 ${d.getFullYear()}年${d.getMonth() + 1}月左右达成`;
+        } else if (left > 0) {
+          etaText = '稳步前进中 ♡';
+        }
+        document.getElementById('goal-eta').textContent = etaText;
+
+        // 四维卡片
+        const liquid = calcLiquid(latest);
+        const locked = calcLocked(latest);
+        const overseas = calcOverseas(latest);
+        const domestic = +(total - overseas).toFixed(2);
+        document.getElementById('stat-liquid').textContent = fmtMoney(liquid, false);
+        document.getElementById('stat-liquid-pct').textContent = '占总资产 ' + (total > 0 ? ((liquid / total) * 100).toFixed(1) : '0') + '%';
+        document.getElementById('stat-locked').textContent = fmtMoney(locked, false);
+        document.getElementById('stat-domestic').textContent = fmtMoney(domestic, false);
+        document.getElementById('stat-domestic-pct').textContent = '占总资产 ' + (total > 0 ? ((domestic / total) * 100).toFixed(1) : '0') + '%';
+        document.getElementById('stat-overseas').textContent = fmtMoney(overseas, false);
+        document.getElementById('stat-gbp-note').textContent =
+          latest.gbpRaw && !privacyMode
+            ? `英镑原币 £${Number(latest.gbpRaw).toLocaleString('zh-CN')} + 汇丰`
+            : '含英镑折算与汇丰';
+
+        // 钱都住在哪里
+        document.getElementById('alloc-date').textContent = latest.date;
+        renderAccounts(latest, total);
+
+        // 里程碑
+        renderMilestones(total);
+
+        // 躺平计算器
+        renderLieFlat(total, liquid);
+
+        // 图表
+        renderLineChart();
+        renderBarChart();
+
+        // 历史账本
+        renderHistory();
+      }
+
+      function renderAccounts(latest, total) {
+        const listEl = document.getElementById('account-list');
+        const items = ACCOUNTS
+          .map((a) => ({ ...a, val: num(latest[a.key]) }))
+          .filter((a) => a.val > 0)
+          .sort((a, b) => b.val - a.val);
+
+        listEl.innerHTML = items.map((item) => {
+          const pct = total > 0 ? (item.val / total) * 100 : 0;
+          const extra = item.key === 'gbpCny' && latest.gbpRaw && !privacyMode
+            ? ` <span style="font-size:11px;color:var(--ink-soft);">(£${Number(latest.gbpRaw).toLocaleString('zh-CN')})</span>`
+            : '';
+          return `
+            <div class="acc-row">
+              <div class="acc-top">
+                <span class="acc-name"><span class="acc-dot" style="background:${item.color}"></span>${item.label}${extra}</span>
+                <span style="font-variant-numeric:tabular-nums;font-weight:700;">${fmtMoney(item.val, false)} <span style="font-size:11px;color:var(--ink-soft);font-weight:500;">${pct.toFixed(1)}%</span></span>
+              </div>
+              <div class="acc-bar-bg">
+                <div class="acc-bar-fill" style="width:${Math.max(2, pct).toFixed(1)}%;background:${item.color};"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderMilestones(total) {
+        const grid = document.getElementById('milestone-grid');
+        grid.innerHTML = MILESTONES.map((m) => {
+          const pct = Math.min(100, (total / m.amount) * 100);
+          const done = total >= m.amount;
+          return `
+            <div class="ms-item ${done ? 'done' : ''}">
+              <div class="ms-target">${m.label}</div>
+              <div class="ms-pct">${pct.toFixed(1)}%</div>
+              <span class="ms-tag">${done ? '已达成 🎉' : '继续存钱 ♡'}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderLieFlat(total, liquid) {
+        const spend = num(document.getElementById('lf-slider').value) || 3000;
+        document.getElementById('lf-spend-label').textContent = `¥${spend.toLocaleString('zh-CN')} / 月`;
+        const totalY = total / spend / 12;
+        const liquidY = liquid / spend / 12;
+        document.getElementById('lf-total-years').textContent = privacyMode ? '•• 年' : totalY.toFixed(1) + ' 年';
+        document.getElementById('lf-liquid-years').textContent = privacyMode ? '•• 年' : liquidY.toFixed(1) + ' 年';
+      }
+
+      function renderLineChart() {
+        const svg = document.getElementById('line-chart');
+        const data = chartRange === '12' ? records.slice(-12) : records;
+        const W = 820, H = 260, padL = 58, padR = 24, padT = 24, padB = 38;
+        const totals = data.map(calcTotal);
+        const minV = Math.min(...totals) * 0.92;
+        const maxV = Math.max(...totals) * 1.05;
+        const span = Math.max(1, maxV - minV);
+
+        const xAt = (i) => padL + (data.length === 1 ? (W - padL - padR) / 2 : (i / (data.length - 1)) * (W - padL - padR));
+        const yAt = (v) => padT + (1 - (v - minV) / span) * (H - padT - padB);
+
+        const pts = data.map((r, i) => ({ x: xAt(i), y: yAt(totals[i]), r, v: totals[i] }));
+        const lineD = pts.map((p, i) => (i === 0 ? 'M' : 'L') + p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(' ');
+        const areaD = lineD + ` L${pts[pts.length - 1].x.toFixed(1)},${H - padB} L${pts[0].x.toFixed(1)},${H - padB} Z`;
+
+        // 网格线
+        let gridHtml = '';
+        for (let g = 0; g <= 4; g++) {
+          const val = minV + (span * g) / 4;
+          const y = yAt(val);
+          gridHtml += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#F3E7ED" stroke-dasharray="4 4" />`;
+          gridHtml += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#9A8993">${fmtWan(val)}</text>`;
+        }
+
+        // X轴日期抽样
+        const step = Math.max(1, Math.ceil(data.length / 7));
+        let xLabels = '';
+        pts.forEach((p, i) => {
+          if (i % step === 0 || i === pts.length - 1) {
+            xLabels += `<text x="${p.x.toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="11" fill="#9A8993">${p.r.date.slice(2, 7)}</text>`;
+          }
+        });
+
+        const dots = pts.map((p, i) => `
+          <circle class="line-dot" data-idx="${i}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${i === pts.length - 1 ? 6 : 4.2}"
+            fill="${i === pts.length - 1 ? '#E57BA6' : '#FFFFFF'}" stroke="#E57BA6" stroke-width="2.4" style="cursor:pointer;" />
+        `).join('');
+
+        svg.innerHTML = `
+          <defs>
+            <linearGradient id="pinkArea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFB5D3" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#FFFBF7" stop-opacity="0.02" />
+            </linearGradient>
+          </defs>
+          ${gridHtml}
+          <path d="${areaD}" fill="url(#pinkArea)" />
+          <path d="${lineD}" fill="none" stroke="#E57BA6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          ${xLabels}
+          ${dots}
+        `;
+
+        svg.querySelectorAll('.line-dot').forEach((dot) => {
+          const handler = () => {
+            const idx = parseInt(dot.getAttribute('data-idx'), 10);
+            const cur = data[idx];
+            const curV = totals[idx];
+            const globalIdx = records.indexOf(cur);
+            const diff = globalIdx > 0 ? curV - calcTotal(records[globalIdx - 1]) : 0;
+            document.getElementById('line-tooltip').innerHTML =
+              `<strong>${cur.date}</strong><span>总资产：<strong>${fmtMoney(curV, false)}</strong></span><span>较上期：<strong class="${diff >= 0 ? 'pos' : 'neg'}">${fmtMoney(diff, true)}</strong></span>`;
+          };
+          dot.addEventListener('click', handler);
+          dot.addEventListener('mouseenter', handler);
+        });
+      }
+
+      function renderBarChart() {
+        const svg = document.getElementById('bar-chart');
+        const diffs = [];
+        for (let i = 1; i < records.length; i++) {
+          diffs.push({
+            date: records[i].date,
+            diff: +(calcTotal(records[i]) - calcTotal(records[i - 1])).toFixed(2)
+          });
+        }
+        const slice = diffs.slice(-14);
+        const W = 440, H = 240, padL = 44, padR = 14, padT = 22, padB = 34;
+        const maxAbs = Math.max(10000, ...slice.map((d) => Math.abs(d.diff)));
+        const hasNeg = slice.some((d) => d.diff < 0);
+        const zeroY = hasNeg ? padT + (H - padT - padB) * 0.72 : H - padB;
+        const usableH = zeroY - padT;
+        const barSlot = (W - padL - padR) / Math.max(1, slice.length);
+        const barW = Math.max(10, barSlot * 0.62);
+
+        let html = `<line x1="${padL}" y1="${zeroY}" x2="${W - padR}" y2="${zeroY}" stroke="#E6D8E0" stroke-width="1.5" />`;
+        html += `<text x="${padL - 6}" y="${padT + 4}" text-anchor="end" font-size="10" fill="#9A8993">${fmtWan(maxAbs)}</text>`;
+        html += `<text x="${padL - 6}" y="${zeroY + 4}" text-anchor="end" font-size="10" fill="#9A8993">0</text>`;
+
+        slice.forEach((d, i) => {
+          const x = padL + i * barSlot + (barSlot - barW) / 2;
+          const h = Math.max(3, (Math.abs(d.diff) / maxAbs) * usableH);
+          const y = d.diff >= 0 ? zeroY - h : zeroY;
+          const isBurst = d.diff >= 30000;
+          const fill = d.diff < 0 ? '#F4A6BA' : (isBurst ? '#FFD87D' : '#9CE3C7');
+          html += `<rect class="diff-bar" data-idx="${i}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="5" fill="${fill}" style="cursor:pointer;" />`;
+          if (i % 2 === 0 || i === slice.length - 1) {
+            html += `<text x="${(x + barW / 2).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10" fill="#9A8993">${d.date.slice(5, 7)}月</text>`;
+          }
+        });
+
+        svg.innerHTML = html;
+        svg.querySelectorAll('.diff-bar').forEach((bar) => {
+          const handler = () => {
+            const d = slice[parseInt(bar.getAttribute('data-idx'), 10)];
+            document.getElementById('bar-tooltip').innerHTML =
+              `<strong>${d.date}</strong><span>当期变动：<strong class="${d.diff >= 0 ? 'pos' : 'neg'}">${fmtMoney(d.diff, true)}</strong></span>`;
+          };
+          bar.addEventListener('click', handler);
+          bar.addEventListener('mouseenter', handler);
+        });
+      }
+
+      function renderHistory() {
+        document.getElementById('history-count').textContent = `共 ${records.length} 期`;
+        const tbody = document.getElementById('history-tbody');
+        const rows = records.map((r, i) => ({ r, i, total: calcTotal(r), diff: i > 0 ? calcTotal(r) - calcTotal(records[i - 1]) : 0 })).reverse();
+
+        tbody.innerHTML = rows.map(({ r, i, total, diff }) => `
+          <tr>
+            <td><strong>${r.date}</strong></td>
+            <td><strong>${fmtMoney(total, false)}</strong></td>
+            <td class="${diff >= 0 ? 'pos' : 'neg'}">${i === 0 ? '起始' : fmtMoney(diff, true)}</td>
+            <td>${fmtMoney(num(r.cmb), false)}</td>
+            <td>${fmtMoney(num(r.gbpCny), false)}</td>
+            <td>${fmtMoney(num(r.provident), false)}</td>
+            <td>${fmtMoney(num(r.receivable), false)}</td>
+            <td>
+              <button class="mini-btn" data-edit="${i}" type="button">编辑</button>
+              <button class="mini-btn" data-del="${i}" type="button">删</button>
+            </td>
+          </tr>
+        `).join('');
+
+        tbody.querySelectorAll('[data-edit]').forEach((btn) => {
+          btn.addEventListener('click', () => openModal(parseInt(btn.getAttribute('data-edit'), 10)));
+        });
+        tbody.querySelectorAll('[data-del]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = parseInt(btn.getAttribute('data-del'), 10);
+            if (records.length <= 1) return showToast('至少保留一条记录哦');
+            if (confirm(`确定删除 ${records[idx].date} 这条记录吗？`)) {
+              records.splice(idx, 1);
+              saveRecords();
+              renderAll();
+              showToast('已删除该期记录');
+              if (syncConfig) pushToGitHub('delete record');
+            }
+          });
+        });
+      }
+
+      // 弹窗逻辑
+      const modal = document.getElementById('entry-modal');
+      const fieldKeys = ['cmb', 'gbpCny', 'gbpRaw', 'ccb', 'hsbc', 'wechat', 'alipay', 'boc', 'cash', 'provident', 'deposit', 'receivable'];
+
+      function readFormRecord() {
+        const obj = { date: document.getElementById('f-date').value };
+        fieldKeys.forEach((k) => {
+          obj[k] = num(document.getElementById('f-' + k).value);
+        });
+        return obj;
+      }
+
+      function updateFormPreview() {
+        const draft = readFormRecord();
+        const total = calcTotal(draft);
+        const editIdx = parseInt(document.getElementById('edit-index').value, 10);
+        const refRecord = editIdx > 0 ? records[editIdx - 1] : (editIdx === -1 && records.length ? records[records.length - 1] : null);
+        const diff = refRecord ? total - calcTotal(refRecord) : 0;
+        document.getElementById('preview-total').textContent = '¥' + total.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const diffEl = document.getElementById('preview-diff');
+        diffEl.textContent = refRecord ? `较上期 ${diff >= 0 ? '+' : '-'}¥${Math.abs(diff).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : '起始记录';
+        diffEl.className = diff >= 0 ? 'pos' : 'neg';
+      }
+
+      function openModal(editIdx) {
+        document.getElementById('edit-index').value = String(editIdx);
+        const isEdit = editIdx >= 0;
+        document.getElementById('modal-title').textContent = isEdit ? `✦ 编辑 ${records[editIdx].date} 余额` : '✦ 记一笔本月余额';
+        const base = isEdit ? records[editIdx] : (records.length ? records[records.length - 1] : null);
+
+        if (isEdit) {
+          document.getElementById('f-date').value = base.date;
+        } else {
+          // 默认填下个月10号或今天
+          const today = new Date();
+          const yyyy = today.getFullYear();
+          const mm = String(today.getMonth() + 1).padStart(2, '0');
+          const dd = String(today.getDate()).padStart(2, '0');
+          document.getElementById('f-date').value = `${yyyy}-${mm}-${dd}`;
+        }
+
+        fieldKeys.forEach((k) => {
+          document.getElementById('f-' + k).value = base && base[k] != null ? base[k] : 0;
+        });
+
+        updateFormPreview();
+        modal.classList.add('open');
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+      }
+
+      document.getElementById('btn-open-add').addEventListener('click', () => openModal(-1));
+      document.getElementById('fab-add').addEventListener('click', () => openModal(-1));
+      document.getElementById('btn-close-modal').addEventListener('click', closeModal);
+      document.getElementById('btn-cancel-modal').addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+      fieldKeys.forEach((k) => {
+        document.getElementById('f-' + k).addEventListener('input', updateFormPreview);
+      });
+
+      document.getElementById('entry-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const rec = readFormRecord();
+        if (!rec.date) return;
+        const editIdx = parseInt(document.getElementById('edit-index').value, 10);
+        if (editIdx >= 0) {
+          records[editIdx] = rec;
+        } else {
+          const sameIdx = records.findIndex((x) => x.date === rec.date);
+          if (sameIdx >= 0) records[sameIdx] = rec;
+          else records.push(rec);
+        }
+        saveRecords();
+        closeModal();
+        renderAll();
+        showToast('已保存！所有图表与进度已实时更新 ♡');
+        if (syncConfig) pushToGitHub('update balance ' + rec.date);
+      });
+
+      // 隐私切换
+      function togglePrivacy() {
+        privacyMode = !privacyMode;
+        document.getElementById('btn-privacy').textContent = privacyMode ? '🙈 显示金额' : '👁 隐藏金额';
+        document.getElementById('fab-privacy').textContent = privacyMode ? '🙈 显示' : '👁 隐私';
+        renderAll();
+      }
+      document.getElementById('btn-privacy').addEventListener('click', togglePrivacy);
+      document.getElementById('fab-privacy').addEventListener('click', togglePrivacy);
+
+      // 曲线范围切换
+      document.querySelectorAll('#range-tabs .seg-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#range-tabs .seg-tab').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          chartRange = btn.getAttribute('data-range');
+          renderLineChart();
+        });
+      });
+
+      // 躺平滑块
+      document.getElementById('lf-slider').addEventListener('input', () => {
+        if (!records.length) return renderLieFlat(0, 0);
+        const latest = records[records.length - 1];
+        renderLieFlat(calcTotal(latest), calcLiquid(latest));
+      });
+
+      // 云同步弹窗交互
+      const syncModal = document.getElementById('sync-modal');
+      function openSyncModal() {
+        const cfg = syncConfig || { owner: 'KokoZhang99', repo: 'freedom-fund-data', branch: 'main', path: 'records.json', token: '' };
+        document.getElementById('s-owner').value = cfg.owner;
+        document.getElementById('s-repo').value = cfg.repo;
+        document.getElementById('s-branch').value = cfg.branch;
+        document.getElementById('s-path').value = cfg.path;
+        document.getElementById('s-token').value = cfg.token;
+        document.getElementById('s-token').type = 'password';
+        document.getElementById('btn-toggle-token').textContent = '显示';
+        syncModal.classList.add('open');
+      }
+      function closeSyncModal() {
+        syncModal.classList.remove('open');
+      }
+
+      document.getElementById('btn-sync').addEventListener('click', openSyncModal);
+      document.getElementById('fab-sync').addEventListener('click', openSyncModal);
+      document.getElementById('btn-banner-sync').addEventListener('click', openSyncModal);
+      document.getElementById('btn-close-sync').addEventListener('click', closeSyncModal);
+      syncModal.addEventListener('click', (e) => { if (e.target === syncModal) closeSyncModal(); });
+
+      document.getElementById('btn-toggle-token').addEventListener('click', () => {
+        const input = document.getElementById('s-token');
+        const btn = document.getElementById('btn-toggle-token');
+        if (input.type === 'password') {
+          input.type = 'text';
+          btn.textContent = '隐藏';
+        } else {
+          input.type = 'password';
+          btn.textContent = '显示';
+        }
+      });
+
+      document.getElementById('sync-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const cfg = {
+          owner: document.getElementById('s-owner').value.trim(),
+          repo: document.getElementById('s-repo').value.trim(),
+          branch: document.getElementById('s-branch').value.trim() || 'main',
+          path: document.getElementById('s-path').value.trim() || 'records.json',
+          token: document.getElementById('s-token').value.trim()
+        };
+        if (!cfg.owner || !cfg.repo || !cfg.token) {
+          showToast('请把用户名、仓库名和令牌填完整哦');
+          return;
+        }
+        saveSyncConfig(cfg);
+        const ok = await pullFromGitHub(false);
+        if (ok) closeSyncModal();
+      });
+
+      document.getElementById('btn-force-push').addEventListener('click', async () => {
+        if (!syncConfig) return showToast('请先保存云同步配置');
+        if (!records.length) return showToast('本机暂无记录可推送');
+        if (confirm(`确定用本机当前的 ${records.length} 期记录覆盖云端 records.json 吗？`)) {
+          await pushToGitHub('manual force push');
+        }
+      });
+
+      document.getElementById('btn-clear-sync').addEventListener('click', () => {
+        if (confirm('确定清除本机保存的 GitHub 令牌与本地缓存吗？（不会删除你 GitHub 仓库里的数据）')) {
+          saveSyncConfig(null);
+          localStorage.removeItem(STORAGE_KEY);
+          remoteSha = null;
+          records = [];
+          renderAll();
+          setSyncStatus('', '云同步', '已清除本机配置');
+          closeSyncModal();
+          showToast('已清除本机配置与缓存');
+        }
+      });
+
+      document.getElementById('btn-pull-now').addEventListener('click', () => {
+        if (!syncConfig) return openSyncModal();
+        pullFromGitHub(false);
+      });
+
+      // 导出 / 导入
+      document.getElementById('btn-export').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(records, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `自由存钱罐备份_${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('备份文件已下载 ✦');
+      });
+
+      document.getElementById('btn-import').addEventListener('click', () => {
+        document.getElementById('import-file').click();
+      });
+
+      document.getElementById('import-file').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const data = JSON.parse(reader.result);
+            if (!Array.isArray(data) || !data.length) throw new Error('bad');
+            records = sortByDate(data);
+            saveRecords();
+            renderAll();
+            showToast(`已成功导入 ${records.length} 期记录 ♡`);
+            if (syncConfig) pushToGitHub('import records');
+          } catch (err) {
+            showToast('备份文件格式不对哦');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      // 切回前台时自动静默刷新（间隔超过 30 秒）
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && syncConfig && Date.now() - lastSyncTime > 30000) {
+          pullFromGitHub(true);
+        }
+      });
+
+      renderAll();
+      if (syncConfig) {
+        pullFromGitHub(true);
+      } else {
+        setSyncStatus('', '云同步', '尚未连接云端');
+      }
+    })();
+  </script>
+</body>
+</html>
